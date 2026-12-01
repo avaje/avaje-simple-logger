@@ -46,6 +46,11 @@ public class BuildInitialization implements Feature {
     RuntimeClassInitialization.initializeAtBuildTime(access.findClassByName("io.avaje.json.stream.core.HybridBufferRecycler"));
     RuntimeClassInitialization.initializeAtBuildTime(access.findClassByName("io.avaje.json.stream.core.HybridBufferRecycler$StripedLockFreePool"));
     RuntimeClassInitialization.initializeAtBuildTime(access.findClassByName("io.avaje.json.stream.core.Recyclers$ThreadLocalPool"));
+    // CoreJsonStream holds a ParserLimits instance from avaje-json-core 3.17 onwards
+    Class<?> parserLimits = access.findClassByName("io.avaje.json.stream.core.ParserLimits");
+    if (parserLimits != null) {
+      RuntimeClassInitialization.initializeAtBuildTime(parserLimits);
+    }
 
     // check for optional SLF4JPlatformLogger
     Class<?> slfPlatform = access.findClassByName("org.slf4j.jdk.platform.logging.SLF4JPlatformLogger");
